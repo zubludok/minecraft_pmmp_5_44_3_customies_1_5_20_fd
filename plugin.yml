@@ -1,0 +1,15 @@
+name: Customies
+description: A PocketMine-MP plugin that implements support for custom blocks, items and entities. The necessary edits have been made to work with my plugins.
+
+main: customiesdevs\customies\Customies
+src-namespace-prefix: customiesdevs\customies
+version: 1.5.20
+api: 5.43.0
+
+authors:
+  - DenielWorld
+  - TwistedAsylumMC
+contributors:
+  - JackNoordhuis
+  - Unickorn
+  - abimek
