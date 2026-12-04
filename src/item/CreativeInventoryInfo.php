@@ -220,26 +220,40 @@ final class CreativeInventoryInfo {
 		CreativeInventoryInfo $creativeInfo
 	): void {
 		if(
-			$creativeInfo->getCategory() === self::CATEGORY_ALL || 
+			$creativeInfo->getCategory() === self::CATEGORY_ALL ||
 			$creativeInfo->getCategory() === self::CATEGORY_COMMANDS
 		){
 			return;
 		}
+
 		$group = null;
-		if($creativeInfo->getGroup() !== CreativeInventoryInfo::NONE){
-			$group = CreativeInventoryInfo::get($creativeInfo->getGroup())
-			?? new CreativeGroup(
-				new Translatable($creativeInfo->getGroup()),
-				$type instanceof Block ? $type->asItem() : $type
-			);
+
+		if($creativeInfo->getGroup() !== self::NONE){
+			$groupName = $creativeInfo->getGroup();
+			$group = self::get($groupName);
+
+			if($group === null){
+				$group = new CreativeGroup(
+					new Translatable($groupName),
+					$type instanceof Block ? $type->asItem() : $type
+				);
+
+				self::set($group);
+			}
 		}
+
 		$category = match($creativeInfo->getCategory()){
-			CreativeInventoryInfo::CATEGORY_CONSTRUCTION => CreativeCategory::CONSTRUCTION,
-			CreativeInventoryInfo::CATEGORY_ITEMS => CreativeCategory::ITEMS,
-			CreativeInventoryInfo::CATEGORY_NATURE => CreativeCategory::NATURE,
-			CreativeInventoryInfo::CATEGORY_EQUIPMENT => CreativeCategory::EQUIPMENT,
+			self::CATEGORY_CONSTRUCTION => CreativeCategory::CONSTRUCTION,
+			self::CATEGORY_ITEMS => CreativeCategory::ITEMS,
+			self::CATEGORY_NATURE => CreativeCategory::NATURE,
+			self::CATEGORY_EQUIPMENT => CreativeCategory::EQUIPMENT,
 			default => throw new AssumptionFailedError("Unknown Creative Category: " . $creativeInfo->getCategory()),
 		};
-		CreativeInventory::getInstance()->add($type instanceof Block ? $type->asItem() : $type, $category, $group);
+
+		CreativeInventory::getInstance()->add(
+			$type instanceof Block ? $type->asItem() : $type,
+			$category,
+			$group
+		);
 	}
 }
